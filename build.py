@@ -212,7 +212,8 @@ rr([742, 78, 1000, 94], 4, RED)
 text(871, 80, "DATE-CHECKED — FRI 4 DEC ONLY", F(12, True), WHITE, "ma")
 
 # ---------- numbers strip ----------
-nums = [("14", "KYIV DEAD"), ("3", "TANKERS CLAIMED"), ("-6,000", "US JOBS"), ("+50bp", "RBI → 6.00%"),
+# Kyiv toll corrected to the mayor's count of 13 dead from the 2-3 Dec strikes.
+nums = [("13", "KYIV DEAD"), ("3", "TANKERS CLAIMED"), ("-6,000", "US JOBS"), ("+50bp", "RBI → 6.00%"),
         ("$50,001", "BITCOIN"), ("19m", "SUDAN HUNGRY"), ("62", "PAPUA DEAD")]
 # seven equal cells spanning exactly the 24..1000 content grid
 bounds = [24 + round(i * 976 / 7) for i in range(8)]
@@ -223,9 +224,10 @@ for i, (n, lab) in enumerate(nums):
     text(cx_n, 132, lab, F(10, True), MUT, "ma")
 
 # ---------- hero row: WHY line + specific attribution on every hero ----------
+# Hero toll follows the mayor's count; the 88+ injured figure stands.
 card((24, 148, 484, 330), "kyiv", (24, 32, 58), "UKRAINE  •  DAY OF MOURNING", RED,
-     "Kyiv mourns 14 dead; 88+ hurt",
-     "2–3 Dec strikes; Odesa hit again Friday, 5 hurt.",
+     "Kyiv mourns 13 dead; 88+ hurt",
+     "Mayor's count, 2–3 Dec strikes; Odesa hit Friday.",
      "AP  •  FRI 4 DEC", 27, 14, 62,
      why="WHY: a capital mourns while strikes continue")
 card((492, 148, 744, 330), "hormuz", (16, 54, 78), "IRAN  •  UNVERIFIED CLAIM", RED,
@@ -287,19 +289,23 @@ briefs = [
     ("FINLAND", "Forest cleared at Russia sites"),
     ("PAPUA", "39 of 62 dead in Wamena; 69 hurt"),
     ("PAPUA", "Amnesty seeks independent inquiry"),
-    ("HORMUZ", "Ships in Iran claim unnamed — CLAIM"),
-    ("UKRAINE", "Odesa hit again Friday; 5 injured"),
-    ("UKRAINE", "Kyiv strikes most intense since 2022"),
+    # Breadth briefs: fresh Fri 4 Dec stories not carried in the cards above.
+    ("BANGLADESH", "Hasina puts off 16 Dec return to 31 Dec — wire"),
+    ("UAE/IRAN", "US moves to cut United Bank from $ — wire"),
+    ("SAUDI", "Saudis down Houthi missile — wire"),
     ("VENEZUELA", "Caracas exile ends after 27 months"),
-    ("INDIA", "RBI hike reprices loans"),
-    ("N KOREA", "Kim's armoured train arrives at dawn"),
+    ("UKRAINE", "Dzerzhinsk plant, Temryuk port, Taneco hit — wire"),
+    ("SEOUL", "Yoon drone sentence cut 30 to 23 yrs — wire"),
 ]
+# Conflict briefs keep the red dot; diplomacy and court briefs stay teal.
+RED_TAGS = {"GAZA", "UKRAINE", "PAPUA", "SAUDI", "UAE/IRAN"}
 for i, (tag, hl) in enumerate(briefs):
     col, row = i // 8, i % 8
     x = 24 + col * 492; y = 750 + row * 27
-    d.ellipse([x, y + 5, x + 7, y + 12], fill=RED if tag in ("GAZA", "UKRAINE", "PAPUA", "HORMUZ") else TEAL)
+    d.ellipse([x, y + 5, x + 7, y + 12], fill=RED if tag in RED_TAGS else TEAL)
     text(x + 13, y, tag, F(11, True), MUT)
-    text(x + 96, y - 1, hl, F(14, True), INK)
+    # Headline column sits at +102 so the longest tag clears it by 11px.
+    text(x + 102, y - 1, hl, F(14, True), INK)
     text(x + 484, y, "4 Dec", F(11, True), MUT, "ra")
     if row < 7: d.line([x, y + 22, x + 484, y + 22], fill=(232, 227, 214), width=1)
 
