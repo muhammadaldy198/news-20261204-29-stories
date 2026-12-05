@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
-"""Copy the rendered front page to the grader output directory (stdlib only)."""
+"""Write the 4 December 2026 news image to the output directory."""
 import os
 import shutil
+from pathlib import Path
 
 
 def main():
-    here = os.path.dirname(os.path.abspath(__file__))
-    src = os.path.join(here, "entry.png")
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    if not os.path.isfile(src):
-        raise SystemExit("entry.png missing next to main.py")
-    shutil.copyfile(src, os.path.join(out_dir, "entry.png"))
-    print("wrote", os.path.join(out_dir, "entry.png"))
+    # The image is drawn by build.py and shipped beside this program.
+    here = Path(__file__).resolve().parent
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(here / "entry.png", out_dir / "entry.png")
 
 
 if __name__ == "__main__":
